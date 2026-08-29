@@ -1,0 +1,15 @@
+const express = require("express");
+const {
+  getAllNotes,
+  getNoteById,
+  createNote,
+  updateNote,
+  deleteNote,
+} = require("../controllers/notesController");
+
+const router = express.Router();
+
+router.route("/").get(getAllNotes).post(createNote);
+router.route("/:id").get(getNoteById).put(updateNote).delete(deleteNote);
+
+module.exports = router;
