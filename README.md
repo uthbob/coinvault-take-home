@@ -30,6 +30,22 @@ Implement full CRUD (Create, Read, Update, Delete) for a Notes resource. Persist
 
 ---
 
+## Notes API
+
+In-memory CRUD for a `notes` resource. Data lives in a JS array and resets on restart.
+
+Run: `npm run backend` (note the port from the startup log).
+
+| Method   | Path         | Body                   | Result                                   |
+|----------|--------------|------------------------|------------------------------------------|
+| `POST`   | `/notes`     | `{ title, content }`   | 201, created note (400 if title missing) |
+| `GET`    | `/notes`     | –                      | 200, all notes                           |
+| `GET`    | `/notes/:id` | –                      | 200 note, or 404                         |
+| `PUT`    | `/notes/:id` | `{ title?, content? }` | 200 updated note, or 404                 |
+| `DELETE` | `/notes/:id` | –                      | 200, or 404                              |
+
+---
+
 ## Submission
 
 Complete the task by the end of today. Then do one of the following:
